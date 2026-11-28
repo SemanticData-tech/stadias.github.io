@@ -1,0 +1,126 @@
+/*
+ * mobile-fixes.css — QA review corrections (loaded LAST so it wins the cascade)
+ * Spacing scale (mobile): 16 / 24 / 40 / 56 px
+ * Target viewports: 360, 390, 430 px
+ */
+
+:root {
+  --sp-1: 16px;
+  --sp-2: 24px;
+  --sp-3: 40px;
+  --sp-4: 56px;
+  --fab-size: 56px;
+  --fab-edge: 16px;
+}
+
+/* ───────── Global: no horizontal scroll, border-box everywhere ───────── */
+html, body { max-width: 100%; overflow-x: hidden; }
+img, svg, video { max-width: 100%; }
+
+/* ───────── Footer logo: transparent asset, no stretching (all sizes) ───────── */
+footer .logo-img-link { display: inline-block; line-height: 0; background: transparent; }
+footer .logo-img-link img { height: auto !important; width: 150px !important; max-width: 100%; object-fit: contain; filter: none !important; background: transparent; }
+
+/* ───────── Footer link contrast + focus (all sizes) ───────── */
+.footer-brand p { color: rgba(253,253,253,0.78); }
+.footer-col ul a { color: rgba(253,253,253,0.82); }
+.footer-col ul a:hover,
+.footer-col ul a:focus-visible { color: var(--coral); text-decoration: underline; text-underline-offset: 3px; }
+.footer-col h4 { color: var(--coral); }               /* heading ≠ links */
+.social-link { color: rgba(253,253,253,0.8); border-color: rgba(253,253,253,0.35); }
+.social-link:focus-visible,
+.footer-col ul a:focus-visible,
+.whatsapp-fab a:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+.footer-bottom p { color: rgba(253,253,253,0.65); }
+
+/* ───────── Product cards: background photos ───────── */
+.product-bg { background-size: cover !important; background-position: center !important; }
+
+/* ═════════════════════════ MOBILE (≤768px) ═════════════════════════ */
+@media (max-width: 768px) {
+
+  /* Container discipline */
+  .projects, .services, .products-section, footer { box-sizing: border-box; width: 100%; }
+  .projects-header, .projects-grid, .project-locations,
+  .services-header, .process-flow, .services-grid, .products-inner { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; }
+
+  /* ── 1 + 7. Portfolio: overflow, clipping, panel width, transition ── */
+  .projects { padding: 0 var(--sp-1) var(--sp-4); }
+  .projects-header { padding: var(--sp-4) 0 var(--sp-2); gap: var(--sp-1); }
+  .projects-grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); }
+  .projects-grid .project-card,
+  .projects-grid .project-card:first-child { grid-column: auto; grid-row: auto; min-width: 0; width: 100%; }
+  .project-img,
+  .projects-grid .project-card:first-child .project-img { min-height: 260px !important; height: 260px; }
+  .project-overlay { padding: var(--sp-1); min-width: 0; }
+  .project-tag, .project-name, .project-loc { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+  .project-name,
+  .projects-grid .project-card:first-child .project-name { font-size: 24px !important; line-height: 1.05; }
+  .project-badge { top: var(--sp-1); right: var(--sp-1); width: 56px; height: 56px; }
+  .project-locations { margin: var(--sp-2) 0 0; padding: var(--sp-1) 0 0; gap: 8px 0; }
+  .ploc-label { flex: 0 0 100%; margin: 0 0 4px; }
+  .ploc-item { font-size: 12px; letter-spacing: 1.5px; white-space: normal; }
+  .ploc-div { margin: 0 8px; }
+  /* tighten what comes before/after the portfolio */
+  .projects-parallax { height: 48vh; min-height: 280px; }
+
+  /* ── 3. Products: heading → first card ── */
+  .products-section { padding: var(--sp-4) var(--sp-1); }
+  .products-section::before { display: none; }
+  .products-section .section-title { margin-bottom: var(--sp-3) !important; }   /* overrides inline 80px */
+
+  /* ── 8 + 9. Product cards: separation + content position ── */
+  .products-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .product-card,
+  .product-large { grid-column: auto; min-height: 170px; display: flex; min-width: 0; }   /* was 200 / 280 → ~15–20 % less top space */
+  .product-content { position: relative; inset: auto; width: 100%; padding: 20px; justify-content: flex-end; box-sizing: border-box;
+    background: linear-gradient(to top, rgba(10,20,30,0.88) 0%, rgba(10,20,30,0.35) 70%, transparent 100%); }
+  .product-content p { max-width: 100%; }
+  .product-card:hover { transform: none; }
+
+  /* ── 4 + 6. Services: one cohesive block ── */
+  .services { padding: var(--sp-4) var(--sp-1); }
+  .services::before { display: none; }
+  .services-header { flex-direction: column; align-items: stretch; gap: var(--sp-1); margin: 0 0 var(--sp-2); }
+  .services-header .btn-ghost { width: 100%; padding: 0 20px; min-height: 64px; height: 64px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }  /* was ~94 px */
+
+  /* ── 5. Process icons: 2 + 2 + 1 grid ── */
+  .process-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-1);
+    padding: 0 0 var(--sp-3); margin: 0; justify-items: center; align-items: start; }
+  .process-arrow { display: none; }
+  .process-step { min-width: 0; width: 100%; flex: none; gap: 10px; justify-content: flex-start; }
+  .process-step:last-child { grid-column: 1; justify-self: center; }
+  .process-icon { width: 72px; height: 72px; flex: 0 0 72px; }
+  .process-label { font-size: 12px; letter-spacing: 1.5px; min-height: 34px; }
+  .services-grid { margin-top: 0 !important; grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); }
+  .service-card { min-width: 0; }
+
+  /* ── 12. Footer: compact, side-by-side groups ── */
+  footer { padding: var(--sp-3) var(--sp-1) var(--sp-2); }
+  .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-1); margin-bottom: var(--sp-2); }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-brand p { margin: 12px 0 var(--sp-1); max-width: 100%; }
+  .footer-col h4 { margin-bottom: 12px; letter-spacing: 3px; }
+  .footer-col ul { gap: 8px; }
+  .footer-col ul a { font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+  .footer-col:last-child { grid-column: 1 / -1; }          /* contact details span full width */
+  .footer-bottom { padding-top: var(--sp-2); gap: 8px; }
+
+  /* ── 2. WhatsApp FAB: smaller, safe-area aware, clear of content ── */
+  .whatsapp-fab { right: max(var(--fab-edge), env(safe-area-inset-right));
+                  bottom: max(var(--fab-edge), calc(env(safe-area-inset-bottom) + 12px)); }
+  .whatsapp-fab a, .whatsapp-fab a::before { width: var(--fab-size); height: var(--fab-size); }
+  .whatsapp-fab svg { width: 26px; height: 26px; }
+  .whatsapp-fab a { box-shadow: 0 2px 10px rgba(0,0,0,0.25); }
+  .whatsapp-fab a::before { animation: none; display: none; }   /* pulse ring spills over text */
+  /* reserve room at page end so the FAB never covers the last footer line */
+  footer { padding-bottom: calc(var(--sp-2) + var(--fab-size) + var(--fab-edge)); }
+}
+
+/* ═════════════════════════ 480px and below ═════════════════════════ */
+@media (max-width: 480px) {
+  .products-section .section-title { margin-bottom: var(--sp-3) !important; }
+  .process-icon { width: 68px; height: 68px; flex-basis: 68px; }
+  .footer-top { gap: var(--sp-2) 20px; }
+  .footer-col ul a { font-size: 12.5px; }
+}
