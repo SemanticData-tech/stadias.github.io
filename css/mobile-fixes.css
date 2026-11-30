@@ -124,3 +124,18 @@ footer .logo-img-link img { height: auto !important; width: 150px !important; ma
   .footer-top { gap: var(--sp-2) 20px; }
   .footer-col ul a { font-size: 12.5px; }
 }
+
+/* ───────── Overflow fix: oversized parallax layers ─────────
+   The global `* { max-width:100vw }` rule in responsive.css was capping these
+   (inset:-20% / -30% = 140–160% wide), so they ended at ~80% of the screen and
+   left a blank strip on the right. Let them be as wide as their inset says;
+   their parents already have overflow:hidden. */
+.parallax-bg, .parallax-banner-bg, .hero-bg, #heroBg { max-width: none !important; }
+.projects-parallax, .parallax-banner { width: 100%; max-width: 100vw; overflow: hidden; }
+.parallax-content { box-sizing: border-box; width: 100%; max-width: 100%; padding: 0 16px; }
+.parallax-content p { overflow-wrap: anywhere; line-height: 1.7; }
+.contact-detail-text span { display: block; overflow-wrap: anywhere; }
+.contact-detail-text span + span { margin-top: 4px; }
+@media (max-width: 768px) {
+  .parallax-content p { font-size: 14px; margin-top: 16px; }
+}
