@@ -5,6 +5,32 @@
  *       click "Activate" in it and all later enquiries arrive directly.
  */
 const ENQUIRY_TO = 'info@trackandfields.in';
+// reCAPTCHA v3 SITE key (public by design). The SECRET key must never be placed in this file.
+const RECAPTCHA_SITE_KEY = '6LeaDT8uAAAAAGTEpBpjXAVtc0LIpoMpHyCsyQny';
+
+// Load reCAPTCHA only on pages that have the enquiry form
+(function loadRecaptcha() {
+  const btn = document.getElementById('submitEnquiryBtn');
+  if (!btn) return;
+  const sc = document.createElement('script');
+  sc.src = 'https://www.google.com/recaptcha/api.js?render=' + RECAPTCHA_SITE_KEY;
+  sc.async = true;
+  document.head.appendChild(sc);
+  // required disclosure because the floating badge is hidden by the site CSS
+  const note = document.createElement('p');
+  note.className = 'form-status';
+  note.style.cssText = 'font-size:11px;color:#888;letter-spacing:.3px;font-family:Barlow,sans-serif';
+  note.innerHTML = 'Protected by reCAPTCHA. Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:#4a90d9">Privacy</a> &amp; <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:#4a90d9">Terms</a> apply.';
+  btn.insertAdjacentElement('afterend', note);
+})();
+
+async function getCaptchaToken() {
+  try {
+    if (!window.grecaptcha) return '';
+    await new Promise(res => grecaptcha.ready(res));
+    return await grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: 'enquiry' });
+  } catch (e) { return ''; }
+}
 
 async function submitEnquiry(e) {
   if (e) e.preventDefault();
@@ -40,6 +66,7 @@ async function submitEnquiry(e) {
   btn.disabled = true;
 
   try {
+    const captcha = await getCaptchaToken();
     const res = await fetch('https://formsubmit.co/ajax/' + ENQUIRY_TO, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -52,7 +79,8 @@ async function submitEnquiry(e) {
         Phone: phone,
         'Project Type': type,
         'Project Brief': brief,
-        'Sent from': location.href
+        'Sent from': location.href,
+        'g-recaptcha-response': captcha
       })
     });
     const data = await res.json().catch(() => ({}));
