@@ -134,15 +134,9 @@
       </div>
 
       <div class="contact-form reveal reveal-delay-2">
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">First Name</label>
-            <input type="text" id="f-fname" class="form-input" placeholder="Rahul">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Last Name</label>
-            <input type="text" id="f-lname" class="form-input" placeholder="Singh">
-          </div>
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" id="f-fname" class="form-input" placeholder="Your full name" autocomplete="name">
         </div>
         <div class="form-group">
           <label class="form-label">Email Address</label>
@@ -176,6 +170,15 @@
         <div class="form-group">
           <label class="form-label">Project Brief</label>
           <textarea id="f-brief" class="form-textarea" placeholder="Tell us about your project — location, available area (sq.ft/sq.m), sport requirements, timeline, and approximate budget range..."></textarea>
+        </div>
+        <div class="form-group callback-group" style="display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--dark)"><input type="checkbox" id="f-callback" style="width:18px;height:18px;accent-color:var(--coral)"> Request a call back</label>
+          <select id="f-calltime" class="form-select" style="display:none;width:100%;height:auto;min-height:0;flex:none;padding-top:12px;padding-bottom:12px" aria-label="Preferred call back time">
+            <option value="Anytime">Anytime (9 AM – 7 PM)</option>
+            <option value="Morning (9 AM – 12 PM)">Morning (9 AM – 12 PM)</option>
+            <option value="Afternoon (12 PM – 4 PM)">Afternoon (12 PM – 4 PM)</option>
+            <option value="Evening (4 PM – 7 PM)">Evening (4 PM – 7 PM)</option>
+          </select>
         </div>
         <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
         <button class="btn-primary" id="submitEnquiryBtn" onclick="submitEnquiry(event)" style="width:100%;text-align:center;display:block;padding:18px">Submit Enquiry &rarr;</button>
