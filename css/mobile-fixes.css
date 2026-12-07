@@ -74,7 +74,7 @@ footer .logo-img-link img { height: auto !important; width: 150px !important; ma
   .product-card,
   .product-large { grid-column: auto; min-height: 170px; display: flex; min-width: 0; }   /* was 200 / 280 → ~15–20 % less top space */
   .product-content { position: relative; inset: auto; width: 100%; padding: 20px; justify-content: flex-end; box-sizing: border-box;
-    background: linear-gradient(to top, rgba(10,20,30,0.88) 0%, rgba(10,20,30,0.35) 70%, transparent 100%); }
+    background: linear-gradient(to top, rgba(10,20,30,0.92) 0%, rgba(10,20,30,0.62) 55%, rgba(10,20,30,0.12) 100%); }
   .product-content p { max-width: 100%; }
   .product-card:hover { transform: none; }
 

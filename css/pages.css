@@ -118,3 +118,13 @@
   .page-hero-cta .btn-primary, .page-hero-cta .btn-ghost-light, .cta-actions > a { width: 100%; box-sizing: border-box; }
   .page-lead { font-size: 15px; }
 }
+
+/* ── Product images ── */
+.product-fig { margin: 0 0 24px; }
+.product-fig img { aspect-ratio: 4 / 3; object-fit: cover; background: #f5f5f5; }
+.page-figure.contain img { aspect-ratio: auto; object-fit: contain; background: #fff; }
+.link-card.has-img { padding: 0 0 20px; gap: 8px; overflow: hidden; }
+.link-card.has-img > *:not(.lc-img) { margin-left: 20px; margin-right: 20px; }
+.lc-img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #f5f5f5; margin-bottom: 8px; }
+.link-card.has-img .lc-go { margin-top: auto; }
+@media (min-width: 768px) { .product-fig img { aspect-ratio: 16 / 11; } }
