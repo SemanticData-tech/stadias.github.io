@@ -131,7 +131,7 @@ window.openGmailEnquiry = submitEnquiry;
   if (!links.length) return;
 
   // site root, derived from where this script was loaded (works on any page depth / local preview)
-  const me = document.querySelector('script[src$="js/form.js"]');
+  const me = document.querySelector('script[src*="js/form.js"]');
   const root = me ? me.src.replace(/js\/form\.js.*$/, '') : '/';
   const PDF = root + 'assets/TNF_Brochure_02.pdf';
 

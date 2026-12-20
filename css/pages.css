@@ -147,3 +147,5 @@
 .project-card.has-link { cursor: pointer; }
 .project-more { margin-top: 10px; font-family: 'Barlow Condensed', sans-serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--coral); }
 #k9t { scroll-margin-top: 90px; }
+
+.case-study .prose .btn-ghost { margin-top: 4px; }
