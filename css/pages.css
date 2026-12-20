@@ -128,3 +128,22 @@
 .lc-img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #f5f5f5; margin-bottom: 8px; }
 .link-card.has-img .lc-go { margin-top: auto; }
 @media (min-width: 768px) { .product-fig img { aspect-ratio: 16 / 11; } }
+
+/* ── Projects grid: 6th card fills the last row; case study ── */
+.projects-grid .project-card:last-child { grid-column: 1 / -1; }
+.projects-grid .project-card:last-child .project-img { min-height: 280px; }
+.spec-grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0 24px; }
+.spec-grid li { background: #fff; border-left: 3px solid var(--coral); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.spec-grid strong { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 1px; color: var(--dark); line-height: 1.1; overflow-wrap: anywhere; }
+.spec-grid span { font-size: 13px; color: #555; line-height: 1.4; }
+.case-study .product-fig { margin: 0; }
+.case-study .product-fig img { aspect-ratio: 4 / 5; object-position: center top; }
+@media (max-width: 768px) {
+  .projects-grid .project-card:last-child .project-img { min-height: 260px !important; }
+  .spec-grid strong { font-size: 22px; }
+}
+
+/* ── Clickable project card -> scrolls to its description ── */
+.project-card.has-link { cursor: pointer; }
+.project-more { margin-top: 10px; font-family: 'Barlow Condensed', sans-serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--coral); }
+#k9t { scroll-margin-top: 90px; }
