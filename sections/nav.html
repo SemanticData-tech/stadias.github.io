@@ -7,7 +7,14 @@
     <li><a href="#about">About</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li class="nav-dropdown">
+        <a href="../articles/index.html" aria-haspopup="true" aria-expanded="false">Articles</a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="../articles/index.html">All Articles</a></li>
+          <li><a href="../articles/football-turf-box-cricket-cost-guide/index.html">Football Turf &amp; Box Cricket Cost Guide</a></li>
+          <li><a href="../articles/building-sports-ground-black-cotton-soil/index.html">Black Cotton Soil Sports Ground Guide</a></li>
+        </ul>
+      </li><li><a href="#contact">Contact</a></li>
   </ul>
   <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Quote</button>
   <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMobileNav()">
@@ -19,7 +26,9 @@
 <div class="mobile-nav" id="mobileNav">
   <a href="#about"    onclick="closeMobileNav()">About</a>
   <a href="#services" onclick="closeMobileNav()">Services</a>
-  <a href="#projects" onclick="closeMobileNav()">Projects</a>
+  <a href="#projects" onclick="closeMobileNav()">Projects</a><a href="../articles/index.html" onclick="closeMobileNav()">All Articles</a>
+<a href="../articles/football-turf-box-cricket-cost-guide/index.html" onclick="closeMobileNav()">Football Turf &amp; Box Cricket Cost Guide</a>
+<a href="../articles/building-sports-ground-black-cotton-soil/index.html" onclick="closeMobileNav()">Black Cotton Soil Sports Ground Guide</a>
   <a href="#contact"  onclick="closeMobileNav()">Contact</a>
   <button class="mobile-cta" onclick="closeMobileNav(); document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Quote</button>
 </div>

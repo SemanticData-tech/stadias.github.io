@@ -34,6 +34,88 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://trackandfields.in/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://trackandfields.in/products/"}, {"@type": "ListItem", "position": 3, "name": "Multisports Turf", "item": "https://trackandfields.in/products/multisports-turf/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Multisports Turf", "description": "Dense, durable multisports turf in dark and light green shades with multi-colour line marking — ideal for box cricket, futsal and multi-use courts.", "brand": {"@type": "Brand", "name": "Track and Field Infra"}, "url": "https://trackandfields.in/products/multisports-turf/", "category": "Turf", "image": "https://trackandfields.in/assets/products/multisports-turf.jpg"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is multisports turf suitable for box cricket?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is commonly used for box cricket facilities and multi-use turf courts."}}, {"@type": "Question", "name": "Can lines for different sports be marked on one surface?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Multi-colour line marking lets several sports share the same turf."}}]}</script>
+<style id="articles-nav-final-fix">
+/* FINAL FIX: desktop Articles dropdown must not occupy the main nav row */
+@media (min-width: 1025px) {
+  nav .nav-links { align-items:center !important; }
+  nav .nav-links > li.nav-dropdown {
+    position:relative !important; display:flex !important; align-items:center !important;
+  }
+  nav .nav-links > li.nav-dropdown > .nav-dropdown-menu {
+    display:none !important;
+    position:absolute !important;
+    top: 100% !important;
+    left:50% !important;
+    transform:translateX(-50%) !important;
+    width:320px !important;
+    min-width:320px !important;
+    margin:0 !important;
+    padding:10px 0 !important;
+    list-style:none !important;
+    background:#fff !important;
+    border:1px solid rgba(35,37,38,.12) !important;
+    box-shadow:0 16px 36px rgba(0,0,0,.14) !important;
+    border-radius:3px !important;
+    z-index:99999 !important;
+    flex-direction:column !important;
+    gap:0 !important;
+  }
+  nav .nav-links > li.nav-dropdown:hover > .nav-dropdown-menu,
+  nav .nav-links > li.nav-dropdown:focus-within > .nav-dropdown-menu {
+    display:flex !important;
+  }
+  nav .nav-links .nav-dropdown-menu > li {
+    display:block !important;
+    width:100% !important;
+    margin:0 !important;
+    padding:0 !important;
+    list-style:none !important;
+  }
+  nav .nav-links .nav-dropdown-menu > li > a,
+  nav.scrolled .nav-links .nav-dropdown-menu > li > a {
+    display:block !important;
+    width:auto !important;
+    padding:13px 18px !important;
+    color:#343638 !important;
+    font-family:'Barlow Condensed',sans-serif !important;
+    font-size:14px !important;
+    font-weight:600 !important;
+    letter-spacing:1.4px !important;
+    line-height:1.35 !important;
+    text-transform:uppercase !important;
+    white-space:normal !important;
+    text-decoration:none !important;
+  }
+  nav .nav-links .nav-dropdown-menu > li > a::after { display:none !important; }
+  nav .nav-links .nav-dropdown-menu > li > a:hover {
+    color:var(--coral,#d96d70) !important;
+    background:#f5f5f5 !important;
+  }
+  nav .nav-links > li.nav-dropdown > a::before {
+    content:"" !important;
+  }
+  nav .nav-links > li.nav-dropdown > a::after {
+    content:"⌄" !important;
+    position:static !important;
+    display:inline-block !important;
+    width:auto !important;
+    height:auto !important;
+    margin-left:6px !important;
+    background:none !important;
+    font-size:12px !important;
+    vertical-align:2px !important;
+  }
+}
+/* Ensure no browser-default bullets or indentation leak into nav dropdown */
+nav .nav-dropdown-menu, nav .nav-dropdown-menu li {
+  list-style:none !important;
+}
+nav .nav-dropdown-menu { padding-inline-start:0 !important; }
+/* Smaller screens use the full-screen mobile menu; desktop dropdown stays hidden */
+@media (max-width:1024px) {
+  nav .nav-links .nav-dropdown-menu { display:none !important; }
+}
+</style>
 </head>
 <body class="inner-page">
 
@@ -49,7 +131,14 @@
       <li><a href="../../products/">Products</a></li>
       <li><a href="../../projects/">Projects</a></li>
       <!-- Team page disabled for now: <li><a href="../../team/">Team</a></li> -->
-      <li><a href="../../contact/">Contact</a></li>
+      <li class="nav-dropdown">
+        <a href="../../articles/index.html" aria-haspopup="true" aria-expanded="false">Articles</a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="../../articles/index.html">All Articles</a></li>
+          <li><a href="../../articles/football-turf-box-cricket-cost-guide/index.html">Football Turf &amp; Box Cricket Cost Guide</a></li>
+          <li><a href="../../articles/building-sports-ground-black-cotton-soil/index.html">Black Cotton Soil Sports Ground Guide</a></li>
+        </ul>
+      </li><li><a href="../../contact/">Contact</a></li>
     </ul>
     <a href="../../contact/" data-brochure="1" class="nav-brochure-btn">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -67,7 +156,9 @@
     <a href="../../vision-mission/"  onclick="closeMobileNav()">Vision & Mission</a>
     <a href="../../services/" onclick="closeMobileNav()">Services</a>
     <a href="../../products/" onclick="closeMobileNav()">Products</a>
-    <a href="../../projects/" onclick="closeMobileNav()">Projects</a>
+    <a href="../../projects/" onclick="closeMobileNav()">Projects</a><a href="../../articles/index.html" onclick="closeMobileNav()">All Articles</a>
+<a href="../../articles/football-turf-box-cricket-cost-guide/index.html" onclick="closeMobileNav()">Football Turf &amp; Box Cricket Cost Guide</a>
+<a href="../../articles/building-sports-ground-black-cotton-soil/index.html" onclick="closeMobileNav()">Black Cotton Soil Sports Ground Guide</a>
     <!-- Team page disabled for now: <a href="../../team/" onclick="closeMobileNav()">Team</a> -->
     <a href="../../contact/"  onclick="closeMobileNav()">Contact</a>
     <a href="../../contact/" data-brochure="1" onclick="closeMobileNav()" style="color:var(--rust)">⬇ Download Brochure</a>
